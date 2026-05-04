@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Async Example</title>
+</head>
+<body>
+
+  <button onclick="run()">Click me</button>
+  <p id="output"></p>
+
+  <script>
+    async function getMessage() {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          resolve("Hello from async function!");
+        }, 1000);
+      });
+    }
+
+    async function run() {
+      const result = await getMessage();
+      document.getElementById("output").textContent = result;
+    }
+  </script>
+
+</body>
+</html>
